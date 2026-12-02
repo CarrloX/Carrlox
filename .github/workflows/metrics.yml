@@ -1,0 +1,42 @@
+
+name: GitHub Metrics
+
+on:
+  # Actualizar diariamente a medianoche (hora de Colombia)
+  schedule:
+    - cron: "0 5 * * *"
+
+  # Permitir ejecutar manualmente
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Generate GitHub Metrics
+        uses: lowlighter/metrics@latest
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+
+          # Perfil
+          user: carrlox
+          template: classic
+          filename: github-metrics.svg
+          config_timezone: America/Bogota
+
+          # Estadísticas generales
+          base: header, activity, community, repositories, metadata
+
+          # Lenguajes más utilizados
+          plugin_languages: yes
+          plugin_languages_limit: 8
+          plugin_languages_sections: most-used
+          plugin_languages_details: percentage
+
+          # Calendario de contribuciones
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: half-year
